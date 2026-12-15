@@ -56,8 +56,8 @@ def evaluate_model(clf, X_test: np.ndarray, y_test: np.ndarray) -> dict:
         y_pred_proba = clf.predict_proba(X_test)[:, 1]
 
         accuracy = accuracy_score(y_test, y_pred)
-        precision = precision_score(y_test, y_pred)
-        recall = recall_score(y_test, y_pred)
+        precision = precision_score(y_test, y_pred, average='macro')
+        recall = recall_score(y_test, y_pred, average='macro')
         auc = roc_auc_score(y_test, y_pred_proba)
 
         metrics_dict = {
@@ -96,6 +96,7 @@ def main():
     except Exception as e:
         logger.error('Failed to complete the model evaluation process: %s', e)
         print(f"Error: {e}")
+        raise
 
 if __name__ == '__main__':
     main()
